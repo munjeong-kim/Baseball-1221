@@ -2,9 +2,24 @@ from game_result import GameResult
 
 
 class Game:
-    def guess(self, guess_number: object) -> GameResult:
+    def __init__(self):
+        self._question = ''
+
+    @property
+    def question(self):
+        raise AttributeError("읽을 수 없는 속성입니다.")
+
+    @question.setter
+    def question(self, question):
+        self._question = question
+
+    def guess(self, guess_number) -> GameResult | None:
         self._check_illegal_input(guess_number)
-        return GameResult(True, 3, 0)
+
+        if guess_number == self._question:
+            return GameResult(True, 3, 0)
+
+        return None
 
     def _check_illegal_input(self, guess_number):
         if guess_number is None:
