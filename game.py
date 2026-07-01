@@ -4,6 +4,7 @@ from game_result import GameResult
 class Game:
     def __init__(self):
         self._question = ''
+        self._len = 3
 
     @property
     def question(self):
@@ -19,22 +20,23 @@ class Game:
         if guess_number == self._question:
             return GameResult(True, 3, 0)
 
-        strikes = 0
-        if self._question[0] == guess_number[0]:
-            strikes += 1
-        if self._question[1] == guess_number[1]:
-            strikes += 1
-        if self._question[2] == guess_number[2]:
-            strikes += 1
+        strikes = self.check_strikes(guess_number)
 
         return GameResult(False, strikes, 0)
+
+    def check_strikes(self, guess_number) -> int:
+        strikes = 0
+        for i in range(self._len):
+            if self._question[i] == guess_number[i]:
+                strikes += 1
+        return strikes
 
     def _check_illegal_input(self, guess_number):
         if guess_number is None:
             raise TypeError("입력이 None입니다.")
 
-        if len(guess_number) != 3:
-            raise TypeError("입력은 3자리여야 합니다.")
+        if len(guess_number) != self._len:
+            raise TypeError(f"입력은 {self._len}자리여야 합니다.")
 
         for number in guess_number:
             if not ord('0') <= ord(number) <= ord('9'):
