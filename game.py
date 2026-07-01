@@ -22,20 +22,17 @@ class Game:
 
         strikes = self.check_strikes(guess_number)
 
-        balls = 0
-        if guess_number[0] == self._question[1] \
-            or guess_number[0] == self._question[2]:
-            balls += 1
-
-        if guess_number[1] == self._question[0] \
-            or guess_number[1] == self._question[2]:
-            balls += 1
-
-        if guess_number[2] == self._question[0] \
-            or guess_number[2] == self._question[1]:
-            balls += 1
+        balls = self.check_balls(guess_number)
 
         return GameResult(False, strikes, balls)
+
+    def check_balls(self, guess_number) -> int:
+        balls = 0
+        for i in range(self._len):
+            for j in range(self._len):
+                if i != j and self._question[i] == guess_number[j]:
+                    balls += 1
+        return balls
 
     def check_strikes(self, guess_number) -> int:
         strikes = 0
@@ -59,8 +56,8 @@ class Game:
             raise TypeError("중복된 숫자가 있습니다.")
 
     def _isDuplicated(self, guess_number):
-        if guess_number[0] == guess_number[1] \
-                or guess_number[1] == guess_number[2] \
-                or guess_number[2] == guess_number[0]:
-            return True
+        for i in range(len(guess_number)):
+            for j in range(len(guess_number)):
+                if i != j and guess_number[i] == guess_number[j]:
+                    return True
         return False
