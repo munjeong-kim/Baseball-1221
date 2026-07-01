@@ -22,7 +22,20 @@ class Game:
 
         strikes = self.check_strikes(guess_number)
 
-        return GameResult(False, strikes, 0)
+        balls = 0
+        if guess_number[0] == self._question[1] \
+            or guess_number[0] == self._question[2]:
+            balls += 1
+
+        if guess_number[1] == self._question[0] \
+            or guess_number[1] == self._question[2]:
+            balls += 1
+
+        if guess_number[2] == self._question[0] \
+            or guess_number[2] == self._question[1]:
+            balls += 1
+
+        return GameResult(False, strikes, balls)
 
     def check_strikes(self, guess_number) -> int:
         strikes = 0

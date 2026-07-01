@@ -35,3 +35,8 @@ def assert_matched_number(result: GameResult | None, solved, strikes, balls):
 def test_return_solved_result_if_2_strikes_0_balls(game):
     game.question = '123'
     assert_matched_number(game.guess('127'), solved=False, strikes=2, balls=0)
+
+
+def test_return_solved_result_if_1_strikes_2_balls(game):
+    game.question = '123'
+    assert_matched_number(game.guess('132'), solved=False, strikes=1, balls=2)
