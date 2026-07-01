@@ -23,3 +23,12 @@ def test_return_solved_result_if_matched(game):
     assert result.balls == 0
     assert result.strikes == 3
 
+
+def test_return_solved_result_if_unmatched(game):
+    game.question = '123'
+    result = game.guess('456')
+
+    assert result is not None
+    assert result.solved == False
+    assert result.balls == 0
+    assert result.strikes == 0
