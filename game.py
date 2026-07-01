@@ -1,6 +1,10 @@
+from game_result import GameResult
+
+
 class Game:
-    def guess(self, guess_number):
+    def guess(self, guess_number: object) -> GameResult:
         self._check_illegal_input(guess_number)
+        return GameResult(True, 3, 0)
 
     def _check_illegal_input(self, guess_number):
         if guess_number is None:

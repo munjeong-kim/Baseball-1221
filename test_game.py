@@ -14,4 +14,12 @@ def assert_illegal_argument(game, guessNumber):
 def test_exception_when_invalid_input(game, input):
     assert_illegal_argument(game, input)
 
+def test_return_solved_result_if_matched(game):
+    game.question = '123'
+    result = game.guess('123')
+
+    assert result is not None
+    assert result.solved == True
+    assert result.balls == 0
+    assert result.strikes == 3
 
