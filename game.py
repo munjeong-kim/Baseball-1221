@@ -19,7 +19,15 @@ class Game:
         if guess_number == self._question:
             return GameResult(True, 3, 0)
 
-        return GameResult(False, 0, 0)
+        strikes = 0
+        if self._question[0] == guess_number[0]:
+            strikes += 1
+        if self._question[1] == guess_number[1]:
+            strikes += 1
+        if self._question[2] == guess_number[2]:
+            strikes += 1
+
+        return GameResult(False, strikes, 0)
 
     def _check_illegal_input(self, guess_number):
         if guess_number is None:
