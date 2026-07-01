@@ -1,16 +1,24 @@
 class Game:
-    def guess(self, guessNumber):
-        if guessNumber is None:
-            raise TypeError("guessNumber cannot be None")
+    def guess(self, guess_number):
+        self._check_illegal_input(guess_number)
 
-        if len(guessNumber) != 3:
-            raise TypeError()
+    def _check_illegal_input(self, guess_number):
+        if guess_number is None:
+            raise TypeError("입력이 None입니다.")
 
-        for number in guessNumber:
+        if len(guess_number) != 3:
+            raise TypeError("입력은 3자리여야 합니다.")
+
+        for number in guess_number:
             if not ord('0') <= ord(number) <= ord('9'):
-                raise TypeError()
+                raise TypeError("입력은 숫자여야 합니다.")
 
-        if guessNumber[0] == guessNumber[1]\
-            or guessNumber[1] == guessNumber[2]\
-            or guessNumber[2] == guessNumber[0]:
-            raise TypeError()
+        if self._isDuplicated(guess_number):
+            raise TypeError("중복된 숫자가 있습니다.")
+
+    def _isDuplicated(self, guess_number):
+        if guess_number[0] == guess_number[1] \
+                or guess_number[1] == guess_number[2] \
+                or guess_number[2] == guess_number[0]:
+            return True
+        return False
